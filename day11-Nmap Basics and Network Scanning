@@ -1,0 +1,135 @@
+# Day 11 – Nmap Basics and Network Scanning
+
+## Objective
+
+To understand the basics of Nmap and practise network scanning commands in Kali Linux. The practical exercises were performed on my own localhost (`127.0.0.1`).
+
+## Tools Used
+
+- Kali Linux
+- Nmap 7.99
+- VirtualBox
+
+## Practical Commands
+
+### 1. Check Nmap Version
+
+```bash
+nmap --version
+```
+
+Used to check the installed Nmap version.
+
+### 2. Basic Network Scan
+
+```bash
+nmap 127.0.0.1
+```
+
+Performed a basic scan of localhost to identify commonly scanned TCP ports.
+
+**Observation:** Port 22 (SSH) was open.
+
+### 3. Service Version Detection
+
+```bash
+nmap -sV 127.0.0.1
+```
+
+Used to identify the services and their versions running on open ports.
+
+**Observation:** OpenSSH was detected on port 22.
+
+### 4. Save Scan Results
+
+```bash
+nmap -sV 127.0.0.1 -oN day11-scan.txt
+```
+
+Saved the scan results in a text file.
+
+To view the results:
+
+```bash
+cat day11-scan.txt
+```
+
+### 5. Scan a Specific Port
+
+```bash
+nmap -p 22 127.0.0.1
+```
+
+Scanned only port 22.
+
+### 6. Scan Multiple Ports
+
+```bash
+nmap -p 22,80,443 127.0.0.1
+```
+
+Scanned three specified ports.
+
+**Observation:** Port 22 was open, while ports 80 and 443 were closed.
+
+### 7. Scan a Port Range
+
+```bash
+nmap -p 20-25 127.0.0.1
+```
+
+Scanned ports from 20 to 25.
+
+### 8. Fast Scan
+
+```bash
+nmap -F 127.0.0.1
+```
+
+Performed a faster scan of the 100 most common TCP ports.
+
+### 9. Operating System Detection
+
+```bash
+sudo nmap -O 127.0.0.1
+```
+
+Explored Nmap's operating system detection feature.
+
+**Observation:** Nmap could not identify an exact OS match for localhost.
+
+### 10. Default Script Scan
+
+```bash
+nmap -sC 127.0.0.1
+```
+
+Used Nmap's default script scanning option to perform additional checks.
+
+## Understanding Port States
+
+| Port State | Meaning |
+|---|---|
+| Open | A service is listening on the port. |
+| Closed | No service is listening on the port. |
+| Filtered | Filtering prevents Nmap from determining the port state. |
+
+## Key Learnings
+
+- Understood the purpose of Nmap in network scanning.
+- Learned how to identify open and closed ports.
+- Practised service version detection.
+- Learned to scan specific ports and port ranges.
+- Explored fast scanning and OS detection.
+- Learned about Nmap default scripts.
+- Understood the importance of interpreting scan results.
+
+## Lab Scope
+
+All practical scanning activities were performed on my own Kali Linux localhost (`127.0.0.1`) for educational purposes.
+
+## Conclusion
+
+Day 11 helped me understand the fundamentals of Nmap and how it can be used to examine network ports and services. This practical session improved my understanding of network scanning and basic security assessment.
+
+**Progress: Day 11 / 90 completed.**
