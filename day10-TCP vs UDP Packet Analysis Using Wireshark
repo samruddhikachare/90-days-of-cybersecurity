@@ -1,0 +1,169 @@
+# Day 10/90 — TCP vs UDP Packet Analysis Using Wireshark
+
+## Objective
+
+To understand TCP and UDP communication and perform practical network packet analysis using Wireshark on Kali Linux.
+
+## Tools Used
+
+- Kali Linux
+- Wireshark 4.6.6
+- Linux Terminal
+- curl
+- nslookup
+
+## 1. TCP vs UDP
+
+### TCP — Transmission Control Protocol
+- Connection-oriented protocol.
+- Provides reliable and ordered data delivery.
+- Uses acknowledgements and retransmission.
+- Uses a three-way handshake.
+
+### UDP — User Datagram Protocol
+- Connectionless protocol.
+- Lower communication overhead.
+- Does not guarantee packet delivery or ordering.
+- Commonly used for DNS and real-time applications.
+
+Both protocols operate at the Transport Layer (Layer 4) of the OSI model.
+
+## 2. Wireshark Installation Verification
+
+Command:
+
+```bash
+wireshark --version
+```
+
+Result: Wireshark 4.6.6 successfully verified.
+
+## 3. TCP Packet Capture
+
+Started live packet capture on the `eth0` network interface.
+
+Generated TCP traffic using:
+
+```bash
+curl -I https://example.com
+```
+
+Applied the Wireshark display filter:
+
+```text
+tcp
+```
+
+### Observations
+
+- Captured TCP communication.
+- Identified source and destination ports.
+- Observed TCP ACK and FIN flags.
+- Identified TLS 1.3 traffic.
+- Observed encrypted application data.
+
+## 4. UDP and DNS Packet Analysis
+
+Generated DNS traffic using:
+
+```bash
+nslookup example.com
+```
+
+Applied Wireshark filters:
+
+```text
+udp
+```
+
+```text
+dns
+```
+
+### Observations
+
+- Captured DNS queries and responses.
+- Identified DNS server communication.
+- Observed A and AAAA DNS record queries.
+- Understood how DNS resolves domain names into IP addresses.
+
+### DNS Record Types
+
+| Record | Purpose |
+|---|---|
+| A | IPv4 address |
+| AAAA | IPv6 address |
+
+## 5. UDP Header Analysis
+
+Inspected a DNS query packet in Wireshark.
+
+### Observed Packet Details
+
+| Field | Observed Value |
+|---|---|
+| Source Port | 58755 |
+| Destination Port | 53 |
+| UDP Length | 37 bytes |
+| Checksum | 0x0181 (as recorded) |
+
+### UDP Header Structure
+
+A UDP header contains four fields:
+
+1. Source Port — 16 bits
+2. Destination Port — 16 bits
+3. Length — 16 bits
+4. Checksum — 16 bits
+
+Total UDP header size: 8 bytes.
+
+For the observed packet:
+
+- UDP total length: 37 bytes
+- UDP header: 8 bytes
+- UDP payload: 29 bytes
+
+## 6. Important Display Filters Practised
+
+| Filter | Purpose |
+|---|---|
+| `tcp` | Display TCP packets |
+| `udp` | Display UDP packets |
+| `dns` | Display DNS packets |
+| `tls` | Display TLS packets |
+
+## 7. Key Learnings
+
+- Difference between TCP and UDP.
+- TCP communication and connection flags.
+- Network packet capture using Wireshark.
+- DNS query and response analysis.
+- IPv4 and IPv6 DNS records.
+- UDP header structure and fields.
+- Source and destination port identification.
+
+## Conclusion
+
+Successfully performed practical network traffic analysis using Wireshark.
+
+Captured TCP traffic, investigated DNS communication, identified A and AAAA records, and inspected UDP header fields.
+
+This exercise helped connect networking fundamentals with practical cybersecurity analysis.
+
+## Evidence
+
+Add genuine screenshots of:
+
+- Wireshark version verification.
+- TCP packet capture.
+- DNS packet capture.
+- UDP header analysis.
+
+Optional: Add a link to the Day 10 practical demonstration video.
+
+---
+
+**Challenge:** 90 Days of Cybersecurity  
+**Day:** 10/90  
+**Status:** Completed
